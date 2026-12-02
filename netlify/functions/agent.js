@@ -54,11 +54,23 @@ async function askAnthropic(key, system, messages) {
   return ((j.content && j.content[0] && j.content[0].text) || "").trim();
 }
 
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "content-type",
+  "access-control-allow-methods": "POST, OPTIONS",
+  "content-type": "application/json",
+};
+
+function out(code, obj) {
+  return { statusCode: code, headers: CORS, body: JSON.stringify(obj) };
+}
+
 exports.handler = async (event) => {
+  if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers: CORS, body: "" };
   if (event.httpMethod === "OPTIONS") {
     return { statusCode: 204, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type" } };
   }
-  if (event.httpMethod !== "POST") return { statusCode: 405, body: "" };
+  if (event.httpMethod !== "POST") return out(405, { error: "method" });
 
   let body;
   try {
@@ -78,7 +90,7 @@ exports.handler = async (event) => {
   if (openai) {
     try {
       const reply = await askOpenAI(openai, system, messages);
-      if (reply) return { statusCode: 200, body: JSON.stringify({ reply, provider: "openai" }) };
+      if (reply) return out(200, { reply, provider: "openai" });
     } catch (e) {
       console.error("openai failed", String(e).slice(0, 200));
     }
@@ -87,11 +99,11 @@ exports.handler = async (event) => {
   if (anthropic) {
     try {
       const reply = await askAnthropic(anthropic, system, messages);
-      if (reply) return { statusCode: 200, body: JSON.stringify({ reply, provider: "anthropic" }) };
+      if (reply) return out(200, { reply, provider: "anthropic" });
     } catch (e) {
       console.error("anthropic failed", String(e).slice(0, 200));
     }
   }
 
-  return { statusCode: 503, body: JSON.stringify({ error: "not configured" }) };
+  return out(503, { error: "not configured" });
 };
