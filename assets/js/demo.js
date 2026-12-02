@@ -51,11 +51,22 @@
                      clinic: 'I can book appointments, flag urgent cases, or answer questions on hours and insurance. What do you need?' };
     return fallback[sc];
   }
+  var ENDPOINTS = ['https://superagent-6dca4b0a.base44.app/functions/orvyanAgent', '/.netlify/functions/agent'];
+  function callAgent(url, payload) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { if (!r.ok) return null; return r.json().then(function (j) { return j && j.reply ? j.reply : null; }); })
+      .catch(function () { return null; });
+  }
   function brain(t) {
     hist.push({ role: 'user', content: t });
-    var p = remote ? fetch('/.netlify/functions/agent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenario: sc, messages: hist.slice(-10) }) })
-      .then(function (r) { if (!r.ok) { remote = false; return null; } return r.json().then(function (j) { return j.reply || null; }); })
-      .catch(function () { remote = false; return null; }) : Promise.resolve(null);
+    var payload = { scenario: sc, messages: hist.slice(-10) };
+    var p = Promise.resolve(null);
+    if (remote) {
+      p = callAgent(ENDPOINTS[0], payload).then(function (a) {
+        if (a) return a;
+        return callAgent(ENDPOINTS[1], payload).then(function (b) { if (!b) remote = false; return b; });
+      });
+    }
     return p.then(function (a) { a = a || local(t); hist.push({ role: 'assistant', content: a }); return a; });
   }
   function say(t, cb) {
