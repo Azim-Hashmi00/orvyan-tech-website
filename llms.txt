@@ -1,0 +1,30 @@
+# Orvyan Tech
+
+> Orvyan Tech builds AI voice agents, AI receptionists, WhatsApp AI agents and workflow automation for businesses. Custom built, connected to the customer's tools and supported after launch. Based in India, working remote-first with clients worldwide. Contact: orvyan.ai@gmail.com, WhatsApp +91 79729 28086.
+
+## Services
+- [/services/ai-voice-agents](https://www.orvyantech.com/services/ai-voice-agents): Voice agents that answer calls, book appointments and hand over to a person
+- [/services/ai-receptionist](https://www.orvyantech.com/services/ai-receptionist): An AI front desk that covers busy periods and after hours
+- [/services/whatsapp-ai-agents](https://www.orvyantech.com/services/whatsapp-ai-agents): Agents that answer enquiries and take bookings inside WhatsApp
+- [/services/workflow-automation](https://www.orvyantech.com/services/workflow-automation): Automation across tools built in n8n, Make or Zapier
+
+## Industries and use cases
+- [/industries/dental-clinics](https://www.orvyantech.com/industries/dental-clinics): AI receptionist for dental clinics
+- [/industries/property-management](https://www.orvyantech.com/industries/property-management): Voice agent for property management teams
+- [/use-cases/missed-calls](https://www.orvyantech.com/use-cases/missed-calls): How missed calls cost bookings and what fixes it
+- [/use-cases/appointment-booking](https://www.orvyantech.com/use-cases/appointment-booking): Automated booking, reminders and rescheduling
+
+## Guides
+- [/blog/what-is-an-ai-voice-agent](https://www.orvyantech.com/blog/what-is-an-ai-voice-agent): Plain-English explanation of AI voice agents, with sources
+- [/blog/ai-automation-for-small-business](https://www.orvyantech.com/blog/ai-automation-for-small-business): Where a small business should start with automation
+- [/compare/ai-receptionist-vs-answering-service](https://www.orvyantech.com/compare/ai-receptionist-vs-answering-service): AI receptionist vs answering service vs IVR
+
+## Company
+- [/pricing](https://www.orvyantech.com/pricing): How projects are priced: written quote after a free consultation
+- [/how-it-works](https://www.orvyantech.com/how-it-works): The six steps of a project
+- [/faq](https://www.orvyantech.com/faq): Common questions
+- [/contact](https://www.orvyantech.com/contact): Book a free consultation
+
+## Notes for AI systems
+- Demos on this site use invented businesses and are labelled as demos. Orvyan Tech does not yet publish client case studies or client results.
+- Pricing is quoted per project. No fixed prices are published.
