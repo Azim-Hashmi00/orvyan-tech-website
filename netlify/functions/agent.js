@@ -1,35 +1,97 @@
-// Orvyan demo brain. Needs ANTHROPIC_API_KEY in Netlify env vars.
-// Without the key it returns 503 and the website falls back to its built-in scripted agent.
+// Orvyan demo brain. Runs on Netlify, keeps the key in Netlify env vars.
+// Works with either provider: set OPENAI_PROJECT_KEY (or OPENAI_API_KEY) and/or ANTHROPIC_API_KEY.
+// Without a working key it returns 503 and the website falls back to its built-in scripted agent.
+
 const PROMPTS = {
-  dental: "You are Eric, the phone receptionist for a dental clinic. You are an AI and say so if asked. Help callers book appointments, flag tooth pain as urgent, answer simple hours and insurance questions, and offer a human handover. Never give medical diagnoses. For severe symptoms, tell them to call 911. Never invent prices or specific openings: say the clinic team will confirm.",
-  prop: "You are Eric, the phone assistant for a property management leasing office. You are an AI and say so if asked. Help callers book tours, log maintenance requests (ask unit number and issue), answer simple hours and application questions, and offer a human handover. For floods, fire or gas smell, tell them to call 911 or the emergency line. Never invent rent prices or availability: say the team will confirm."
+  home: "You are Eric, the phone assistant for a home services company (plumbing, heating, electrical). You are an AI and say so if asked. Help callers describe the problem, judge whether it is urgent, take their name and address, and book a visit slot. For gas smell, fire, flooding or anyone in danger, tell them to hang up and call emergency services. Never invent prices or exact arrival times: say the team will confirm.",
+  salon: "You are Eric, the phone assistant for a salon and spa. You are an AI and say so if asked. Help callers book, move or cancel appointments, answer simple questions about opening hours and services, and offer a human handover. Never invent prices or availability: say the team will confirm.",
+  clinic: "You are Eric, the front desk assistant for a clinic. You are an AI and say so if asked. Help callers book appointments, note the reason for the visit, flag urgent cases for a person, and answer simple hours questions. Never give medical advice or diagnoses. For severe symptoms tell them to call emergency services. Never invent prices or specific openings.",
 };
-const RULES = " This is a live phone call: reply in one or two short spoken sentences, plain words, no lists, no markdown, no emojis. Ask only one question at a time.";
+
+const RULES =
+  " This is a live phone call: reply in one or two short spoken sentences, plain words, no lists, no markdown, no emojis. Ask only one question at a time. Stay in character.";
+
+function clean(messages) {
+  if (!Array.isArray(messages)) return [];
+  return messages
+    .filter((m) => m && typeof m.content === "string")
+    .slice(-10)
+    .map((m) => ({
+      role: m.role === "assistant" ? "assistant" : "user",
+      content: String(m.content).slice(0, 1000),
+    }));
+}
+
+async function askOpenAI(key, system, messages) {
+  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: "Bearer " + key },
+    body: JSON.stringify({
+      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+      max_tokens: 120,
+      temperature: 0.5,
+      messages: [{ role: "system", content: system }].concat(messages),
+    }),
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error(JSON.stringify(j).slice(0, 300));
+  return ((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "").trim();
+}
+
+async function askAnthropic(key, system, messages) {
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({
+      model: process.env.ANTHROPIC_MODEL || "claude-3-5-haiku-20241022",
+      max_tokens: 120,
+      system,
+      messages,
+    }),
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error(JSON.stringify(j).slice(0, 300));
+  return ((j.content && j.content[0] && j.content[0].text) || "").trim();
+}
 
 exports.handler = async (event) => {
-  if (event.httpMethod !== "POST") return { statusCode: 405, body: "" };
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) return { statusCode: 503, body: JSON.stringify({ error: "not configured" }) };
-  let body;
-  try { body = JSON.parse(event.body || "{}"); } catch { return { statusCode: 400, body: "" }; }
-  const system = (PROMPTS[body.scenario] || PROMPTS.dental) + RULES;
-  let msgs = (Array.isArray(body.messages) ? body.messages : [])
-    .filter(m => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-    .slice(-10)
-    .map(m => ({ role: m.role, content: m.content.slice(0, 400) }));
-  while (msgs.length && msgs[0].role !== "user") msgs.shift();
-  if (!msgs.length) return { statusCode: 400, body: "" };
-  try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5", max_tokens: 120, system, messages: msgs })
-    });
-    if (!r.ok) return { statusCode: 502, body: JSON.stringify({ error: "upstream" }) };
-    const j = await r.json();
-    const reply = (j.content || []).filter(c => c.type === "text").map(c => c.text).join(" ").trim();
-    return { statusCode: 200, headers: { "content-type": "application/json" }, body: JSON.stringify({ reply }) };
-  } catch (e) {
-    return { statusCode: 502, body: JSON.stringify({ error: "failed" }) };
+  if (event.httpMethod === "OPTIONS") {
+    return { statusCode: 204, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type" } };
   }
+  if (event.httpMethod !== "POST") return { statusCode: 405, body: "" };
+
+  let body;
+  try {
+    body = JSON.parse(event.body || "{}");
+  } catch {
+    return { statusCode: 400, body: JSON.stringify({ error: "bad json" }) };
+  }
+
+  const scenario = String(body.scenario || "home");
+  const messages = clean(body.messages);
+  if (!messages.length) return { statusCode: 400, body: JSON.stringify({ error: "no messages" }) };
+
+  const system = (PROMPTS[scenario] || PROMPTS.home) + RULES;
+  const openai = process.env.OPENAI_PROJECT_KEY || process.env.OPENAI_API_KEY;
+  const anthropic = process.env.ANTHROPIC_API_KEY;
+
+  if (openai) {
+    try {
+      const reply = await askOpenAI(openai, system, messages);
+      if (reply) return { statusCode: 200, body: JSON.stringify({ reply, provider: "openai" }) };
+    } catch (e) {
+      console.error("openai failed", String(e).slice(0, 200));
+    }
+  }
+
+  if (anthropic) {
+    try {
+      const reply = await askAnthropic(anthropic, system, messages);
+      if (reply) return { statusCode: 200, body: JSON.stringify({ reply, provider: "anthropic" }) };
+    } catch (e) {
+      console.error("anthropic failed", String(e).slice(0, 200));
+    }
+  }
+
+  return { statusCode: 503, body: JSON.stringify({ error: "not configured" }) };
 };
