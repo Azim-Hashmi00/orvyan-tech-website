@@ -7,6 +7,8 @@ on:
 
 jobs:
   deploy:
+    # only run on the owner's own repo, so the live-site repo does not fail on a missing secret
+    if: github.repository == 'summayaperveen/orvyan-tech-website'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
