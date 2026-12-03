@@ -1,0 +1,26 @@
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Deploy site and functions
+        run: |
+          npx --yes netlify-cli@17 deploy \
+            --prod \
+            --dir=. \
+            --functions=netlify/functions \
+            --site=492059a5-b15b-42a9-b93c-707b632cd100 \
+            --auth=${{ secrets.NETLIFY_AUTH_TOKEN }} \
+            --message="Deploy from GitHub Actions ${{ github.sha }}"
