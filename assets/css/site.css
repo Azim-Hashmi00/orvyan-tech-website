@@ -323,3 +323,14 @@ table.cmp tbody tr:hover{background:var(--bg-2)}
   table.cmp{min-width:0;font-size:.9rem}
   table.cmp tbody th{width:40%}
 }
+
+.pilot-card{border:1px solid var(--line-2);background:linear-gradient(180deg,#fff,#f6fbfb);padding:22px}
+.pilot-list{columns:1}
+@media(max-width:640px){
+  .pilot-card{padding:16px 16px 14px}
+  .pilot-card h2{font-size:1.12rem!important;line-height:1.25}
+  .pilot-card p{font-size:.94rem;margin-bottom:8px!important}
+  .pilot-list li{font-size:.92rem;margin-bottom:2px}
+  .pilot-card .hero-actions{gap:8px;margin-top:2px}
+  .pilot-card .cta{flex:1 1 auto;justify-content:center;padding:10px 12px;font-size:.92rem}
+}
