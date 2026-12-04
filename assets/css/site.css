@@ -50,7 +50,9 @@ section{padding:84px 0}
 .site-head.scrolled{border-color:var(--line);box-shadow:0 8px 24px -18px rgba(12,35,64,.3)}
 .head-inner{display:flex;align-items:center;gap:20px;height:70px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.12rem;text-decoration:none;letter-spacing:-.02em}
-.brand img{width:30px;height:30px}
+.brand img{width:34px;height:34px}
+.brand-name{font-family:var(--display);font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:1rem;color:var(--navy);line-height:1}
+.brand-name b{color:var(--teal);font-weight:800}
 .nav{display:flex;gap:2px;margin-left:auto;align-items:center}
 .nav a{padding:9px 13px;border-radius:10px;font-size:.94rem;font-weight:500;color:var(--ink-2);text-decoration:none;transition:background .15s,color .15s}
 .nav a:hover{background:var(--bg-2);color:var(--ink)}
