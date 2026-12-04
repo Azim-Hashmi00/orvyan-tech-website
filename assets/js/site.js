@@ -47,3 +47,55 @@
   if (f) f.addEventListener('submit', function () { track('generate_lead', { form: 'contact' }); });
   window.orvyanTrack = track;
 })();
+
+/* ---- theme toggle: remembers the choice, follows the phone until then ---- */
+(function(){
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('orvyan-theme'); } catch(e){}
+  if (saved) root.setAttribute('data-theme', saved);
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    if (!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('orvyan-theme', next); } catch(e){}
+  });
+})();
+
+/* ---- nav dropdowns: click on mobile, hover on desktop ---- */
+(function(){
+  var items = document.querySelectorAll('.nav-item.has-menu');
+  items.forEach(function(item){
+    var link = item.querySelector(':scope > a');
+    link.addEventListener('click', function(ev){
+      if (window.innerWidth > 960) return;      // desktop follows the link
+      ev.preventDefault();
+      var open = item.classList.contains('open');
+      items.forEach(function(i){ i.classList.remove('open'); });
+      if (!open) item.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function(ev){
+    if (!ev.target.closest('.nav-item.has-menu')) items.forEach(function(i){ i.classList.remove('open'); });
+  });
+})();
+
+/* ---- services and industries tabs ---- */
+(function(){
+  function wire(tabSel, panelSel, attr){
+    var tabs = document.querySelectorAll(tabSel), panels = document.querySelectorAll(panelSel);
+    if (!tabs.length) return;
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        var id = tab.getAttribute(attr);
+        tabs.forEach(function(t){ t.classList.toggle('on', t === tab); t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+        panels.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-panel') === id); });
+      });
+    });
+  }
+  wire('.svc-tab', '.svc-panel', 'data-tab');
+  wire('.ind-tab', '.ind-panel', 'data-tab');
+})();
