@@ -17,8 +17,8 @@
     var closeDropdowns = function () {
       nav.querySelectorAll('.nav-item.has-menu').forEach(function (item) {
         item.classList.remove('open');
-        var link = item.querySelector(':scope > a');
-        if (link) link.setAttribute('aria-expanded', 'false');
+        var toggle = item.querySelector(':scope > .nav-toggle');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
       });
     };
     var close = function () {
@@ -35,10 +35,21 @@
       btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
       if (!o) closeDropdowns();
     });
+    nav.querySelectorAll('.nav-toggle').forEach(function (toggle) {
+      toggle.addEventListener('click', function () {
+        var item = toggle.closest('.nav-item.has-menu');
+        if (!item) return;
+        var opening = !item.classList.contains('open');
+        closeDropdowns();
+        if (opening) {
+          item.classList.add('open');
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
     nav.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a');
       if (!a) return;
-      if (window.innerWidth <= 960 && a.parentElement && a.parentElement.classList.contains('has-menu')) return;
       close();
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
@@ -114,47 +125,6 @@
     });
   }
   window.orvyanTrack = track;
-})();
-
-/* ---- nav dropdowns: click on mobile, hover on desktop ---- */
-(function(){
-  var items = document.querySelectorAll('.nav-item.has-menu');
-  items.forEach(function(item){
-    var link = item.querySelector(':scope > a');
-    if (!link) return;
-    link.setAttribute('aria-expanded', 'false');
-    link.addEventListener('click', function(ev){
-      if (window.innerWidth > 960) return;      // desktop follows the link
-      ev.preventDefault();
-      var open = item.classList.contains('open');
-      items.forEach(function(i){
-        i.classList.remove('open');
-        var l = i.querySelector(':scope > a');
-        if (l) l.setAttribute('aria-expanded','false');
-      });
-      if (!open) { item.classList.add('open'); link.setAttribute('aria-expanded','true'); }
-    });
-  });
-  document.querySelectorAll('.nav-menu a').forEach(function(link){
-    link.addEventListener('click', function(){
-      items.forEach(function(i){
-        i.classList.remove('open');
-        var l = i.querySelector(':scope > a');
-        if (l) l.setAttribute('aria-expanded','false');
-      });
-      var nav = document.getElementById('nav');
-      if (nav) nav.classList.remove('open');
-    });
-  });
-  document.addEventListener('click', function(ev){
-    if (!ev.target.closest('.nav-item.has-menu')) {
-      items.forEach(function(i){
-        i.classList.remove('open');
-        var l = i.querySelector(':scope > a');
-        if (l) l.setAttribute('aria-expanded','false');
-      });
-    }
-  });
 })();
 
 /* ---- services and industries tabs ---- */

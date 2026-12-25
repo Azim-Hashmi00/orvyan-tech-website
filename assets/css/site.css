@@ -394,6 +394,7 @@ table.cmp tbody tr:hover{background:var(--bg-2)}
 /* nav dropdowns */
 .nav-item{position:relative;display:flex}
 .nav-item>a{display:inline-flex;align-items:center;gap:5px}
+.nav-toggle{display:none}
 .nav .chev{opacity:.6;transition:transform .18s}
 .nav-item.open .chev{transform:rotate(180deg)}
 .nav-menu{display:none;position:absolute;top:calc(100% + 8px);left:-8px;min-width:290px;background:var(--card);
@@ -454,9 +455,14 @@ table.cmp tbody tr:hover{background:var(--bg-2)}
   .svc-tabs{grid-template-columns:minmax(0,1fr)}
   .svc-tablist{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px}
   .svc-tab{min-width:210px}
-  .nav-menu{position:static;box-shadow:none;border:0;padding:4px 0 4px 10px;min-width:0;background:transparent}
+  .nav-menu{position:static;flex:0 0 100%;width:100%;box-shadow:none;border:0;padding:4px 0 4px 10px;min-width:0;background:transparent}
   .nav-menu a{min-height:44px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-  .nav-item{display:block;width:100%}
+  .nav-item{display:flex;flex-wrap:wrap;width:100%;align-items:stretch}
+  .nav-item>a{flex:1}
+  .nav-item>a .chev{display:none}
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 48px;min-height:48px;
+    background:transparent;border:0;border-radius:10px;color:var(--ink);cursor:pointer}
+  .nav-toggle:hover{background:var(--bg-2)}
 }
 
 /* ---------- stat band ---------- */
