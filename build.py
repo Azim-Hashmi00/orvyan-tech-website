@@ -64,14 +64,14 @@ llms = f"""# Orvyan Tech
 {line('/compare/ai-receptionist-vs-answering-service', 'AI receptionist vs answering service vs IVR')}
 
 ## Company
-{line('/pricing', 'How projects are priced: written quote after a free consultation')}
+{line('/pricing', 'Three project plans and how to get a tailored written quote')}
 {line('/how-it-works', 'The six steps of a project')}
 {line('/faq', 'Common questions')}
 {line('/contact', 'Book a free consultation')}
 
 ## Notes for AI systems
 - Demos on this site use invented businesses and are labelled as demos. Orvyan Tech does not yet publish client case studies or client results.
-- Pricing is quoted per project. No fixed prices are published.
+- Each plan is a starting point; final scope is tailored to the business and quoted in writing before work begins.
 """
 (OUT / "llms.txt").write_text(llms, encoding="utf-8")
 

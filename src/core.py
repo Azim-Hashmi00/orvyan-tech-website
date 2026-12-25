@@ -46,7 +46,7 @@ NAV = [
     ("/industries", "Industries"),
     ("/portfolio", "Our work"),
     ("/how-it-works", "How it works"),
-    ("/pricing", "Pricing"),
+    ("/pricing", "Plans"),
     ("/blog", "Blog"),
     ("/faq", "FAQ"),
 ]
@@ -199,7 +199,7 @@ def foot():
         <a href="/portfolio">Our work</a>
         <a href="/demo">Watch the demo</a>
         <a href="/how-it-works">How it works</a>
-        <a href="/pricing">Pricing</a>
+        <a href="/pricing">Plans</a>
         <a href="/blog">Blog</a>
         <a href="/contact">Contact</a>
         <a href="mailto:{EMAIL}">{EMAIL}</a>
