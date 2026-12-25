@@ -51,11 +51,14 @@
                      clinic: 'I can book appointments, flag urgent cases, or answer questions on hours and insurance. What do you need?' };
     return fallback[sc];
   }
-  var ENDPOINTS = ['https://orvyan-tech.netlify.app/.netlify/functions/agent', '/.netlify/functions/agent'];
+  var ENDPOINTS = ['/.netlify/functions/agent', 'https://orvyan-tech.netlify.app/.netlify/functions/agent'];  // same site first, the Netlify URL only as a backup
   function callAgent(url, payload) {
-    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = ctl ? setTimeout(function () { ctl.abort(); }, 9000) : null;   // never leave the caller waiting in silence
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (!r.ok) return null; return r.json().then(function (j) { return j && j.reply ? j.reply : null; }); })
-      .catch(function () { return null; });
+      .catch(function () { return null; })
+      .then(function (v) { if (to) clearTimeout(to); return v; });
   }
   function brain(t) {
     hist.push({ role: 'user', content: t });
@@ -75,7 +78,10 @@
     var u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 1.03;
     var vs = speechSynthesis.getVoices();
     var v = vs.filter(function (x) { return /en[-_]US/.test(x.lang) && /Google|Samantha|Aria|Jenny|Natural|Zira/i.test(x.name); })[0] || vs.filter(function (x) { return /^en/.test(x.lang); })[0];
-    if (v) u.voice = v; u.onend = u.onerror = function () { cb && cb(); };
+    if (v) u.voice = v;
+    var done = false, finish = function () { if (done) return; done = true; clearTimeout(guard); cb && cb(); };
+    var guard = setTimeout(finish, Math.max(4000, t.length * 90));      // some mobile browsers never fire onend
+    u.onend = u.onerror = finish;
     setS('Eric is speaking', 1); speechSynthesis.speak(u);
   }
   function listen() {
@@ -84,7 +90,7 @@
     try {
       rec = new SR(); rec.lang = 'en-US'; rec.interimResults = false;
       rec.onresult = function (e) { var t = e.results[0][0].transcript.trim(); if (t) send(t); };
-      rec.onerror = function (e) { if (e.error === 'not-allowed') setS('Microphone blocked. You can type instead.'); };
+      rec.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { setS('Microphone blocked. You can type instead.'); } else if (e.error === 'no-speech') setS('Did not catch that. Speak again or type below'); };
       rec.onend = function () { if (on && !busy) setTimeout(listen, 250); };
       rec.start(); setS('Listening. Speak now', 1);
     } catch (e) {}
@@ -94,10 +100,11 @@
     if (busy) return;
     busy = true; try { rec && rec.abort(); } catch (e) {}
     add('u', t); setS('Eric is thinking');
-    brain(t).then(function (a) { add('a', a); say(a, function () { busy = false; listen(); }); });
+    brain(t).then(function (a) { add('a', a); say(a, function () { busy = false; listen(); }); })
+      .catch(function () { var a = local(t); add('a', a); busy = false; listen(); });
   }
   function start(quiet) {
-    if (on) return; on = true; busy = true; hist = []; st = null; left = 120; logEl.innerHTML = '';
+    if (on) return; on = true; busy = true; hist = []; st = null; left = 120; if (!quiet) logEl.innerHTML = '';
     go.textContent = 'End call'; go.classList.add('end');
     if (window.orvyanTrack) window.orvyanTrack('demo_start', { scenario: sc });
     timer = setInterval(function () {

@@ -14,11 +14,33 @@
 
   var btn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
   if (btn && nav) {
-    var close = function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+    var closeDropdowns = function () {
+      nav.querySelectorAll('.nav-item.has-menu').forEach(function (item) {
+        item.classList.remove('open');
+        var link = item.querySelector(':scope > a');
+        if (link) link.setAttribute('aria-expanded', 'false');
+      });
+    };
+    var close = function () {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+      closeDropdowns();
+    };
+    document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) close(); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 960) close(); });
     btn.addEventListener('click', function () {
-      var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      var o = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+      if (!o) closeDropdowns();
     });
-    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      if (window.innerWidth <= 960 && a.parentElement && a.parentElement.classList.contains('has-menu')) return;
+      close();
+    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
@@ -30,6 +52,7 @@
       es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     els.forEach(function (e) { io.observe(e); });
+    setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 4000);
   }
 
   /* analytics events (GA4 is loaded in <head>); safe if blocked */
@@ -43,26 +66,54 @@
     else if (h.indexOf('tel:') === 0) track('phone_click');
     else if (a.classList.contains('cta') && h.indexOf('contact') > -1) track('consultation_click', { page: location.pathname });
   });
-  var f = document.getElementById('contactForm');
-  if (f) f.addEventListener('submit', function () { track('generate_lead', { form: 'contact' }); });
-  window.orvyanTrack = track;
-})();
 
-/* ---- theme toggle: remembers the choice, follows the phone until then ---- */
-(function(){
-  var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem('orvyan-theme'); } catch(e){}
-  if (saved) root.setAttribute('data-theme', saved);
-  var btn = document.getElementById('themeBtn');
-  if (!btn) return;
-  btn.addEventListener('click', function(){
-    var cur = root.getAttribute('data-theme');
-    if (!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    var next = cur === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('orvyan-theme', next); } catch(e){}
-  });
+  var f = document.getElementById('contactForm');
+  if (f) {
+    var statusEl = document.getElementById('formStatus');
+    var submitBtn = f.querySelector('button[type=submit], .cta');
+    var defaultBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+    var showStatus = function (kind, msg) {
+      if (!statusEl) return;
+      statusEl.className = 'form-status on ' + kind;
+      statusEl.textContent = msg;
+    };
+    if (window.location.search.indexOf('sent=1') > -1) {
+      showStatus('ok', 'Request sent. We reply within 24 hours. If you need an urgent answer, message us on WhatsApp.');
+    }
+    window.addEventListener('pageshow', function (ev) {
+      if (ev.persisted && f.dataset.sent) {
+        delete f.dataset.sent;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+          submitBtn.innerHTML = defaultBtnHtml;
+        }
+      }
+    });
+    f.addEventListener('submit', function (e) {
+      f.querySelectorAll('[aria-invalid="true"]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      var nameEl = f.querySelector('[name="name"]');
+      var emailEl = f.querySelector('[name="email"]');
+      var msgEl = f.querySelector('[name="message"]');
+      var bad = null;
+      if (nameEl && !nameEl.value.trim()) bad = nameEl;
+      else if (emailEl && (!emailEl.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim()))) bad = emailEl;
+      else if (msgEl && msgEl.value.trim().length < 5) bad = msgEl;
+      if (bad) {
+        e.preventDefault();
+        bad.setAttribute('aria-invalid', 'true');
+        bad.focus();
+        showStatus('err', 'Please enter your name, a valid email address, and a short note about what you would like to automate.');
+        return;
+      }
+      if (f.dataset.sent) { e.preventDefault(); return; }
+      f.dataset.sent = '1';
+      showStatus('ok', 'Sending your request. If you are not redirected shortly, email orvyan.ai@gmail.com or message us on WhatsApp.');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); submitBtn.textContent = 'Sending...'; }
+      track('generate_lead', { form: 'contact' });
+    });
+  }
+  window.orvyanTrack = track;
 })();
 
 /* ---- nav dropdowns: click on mobile, hover on desktop ---- */
@@ -70,16 +121,39 @@
   var items = document.querySelectorAll('.nav-item.has-menu');
   items.forEach(function(item){
     var link = item.querySelector(':scope > a');
+    if (!link) return;
+    link.setAttribute('aria-expanded', 'false');
     link.addEventListener('click', function(ev){
       if (window.innerWidth > 960) return;      // desktop follows the link
       ev.preventDefault();
       var open = item.classList.contains('open');
-      items.forEach(function(i){ i.classList.remove('open'); });
-      if (!open) item.classList.add('open');
+      items.forEach(function(i){
+        i.classList.remove('open');
+        var l = i.querySelector(':scope > a');
+        if (l) l.setAttribute('aria-expanded','false');
+      });
+      if (!open) { item.classList.add('open'); link.setAttribute('aria-expanded','true'); }
+    });
+  });
+  document.querySelectorAll('.nav-menu a').forEach(function(link){
+    link.addEventListener('click', function(){
+      items.forEach(function(i){
+        i.classList.remove('open');
+        var l = i.querySelector(':scope > a');
+        if (l) l.setAttribute('aria-expanded','false');
+      });
+      var nav = document.getElementById('nav');
+      if (nav) nav.classList.remove('open');
     });
   });
   document.addEventListener('click', function(ev){
-    if (!ev.target.closest('.nav-item.has-menu')) items.forEach(function(i){ i.classList.remove('open'); });
+    if (!ev.target.closest('.nav-item.has-menu')) {
+      items.forEach(function(i){
+        i.classList.remove('open');
+        var l = i.querySelector(':scope > a');
+        if (l) l.setAttribute('aria-expanded','false');
+      });
+    }
   });
 })();
 

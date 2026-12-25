@@ -45,7 +45,6 @@ NAV = [
     ("/services", "Services"),
     ("/industries", "Industries"),
     ("/portfolio", "Our work"),
-    ("/demo", "Demo"),
     ("/how-it-works", "How it works"),
     ("/pricing", "Pricing"),
     ("/blog", "Blog"),
@@ -56,10 +55,38 @@ PAGES = []          # every generated page registers here for the sitemap and va
 
 
 def nav_links(path):
-    out = []
+    chevron = '<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+
+    services_cur = " aria-current=\"page\"" if path.startswith("/services") else ""
+    industries_cur = " aria-current=\"page\"" if path.startswith("/industries") else ""
+    services = """<div class="nav-item has-menu">
+  <a href="/services"{services_cur} aria-haspopup="true" aria-expanded="false" aria-controls="services-menu">Services{chevron}</a>
+  <div class="nav-menu" id="services-menu">
+    <a href="/services/ai-voice-agents"><b>AI voice agents</b><small>Answer, qualify, book</small></a>
+    <a href="/services/ai-receptionist"><b>AI receptionist</b><small>Front desk, 24/7</small></a>
+    <a href="/services/whatsapp-ai-agents"><b>WhatsApp AI agents</b><small>Bookings inside chat</small></a>
+    <a href="/services/workflow-automation"><b>Workflow automation</b><small>Your tools, connected</small></a>
+  </div>
+</div>"""
+    industries = """<div class="nav-item has-menu">
+  <a href="/industries"{industries_cur} aria-haspopup="true" aria-expanded="false" aria-controls="industries-menu">Industries{chevron}</a>
+  <div class="nav-menu" id="industries-menu">
+    <a href="/industries/healthcare"><b>Healthcare</b><small>Clinics and practices</small></a>
+    <a href="/industries/real-estate"><b>Real estate</b><small>Rentals and property management</small></a>
+    <a href="/industries/professional-services"><b>Professional services</b><small>Law, accounting, consultancy</small></a>
+    <a href="/industries/saas-technology"><b>SaaS and technology</b><small>Product and support teams</small></a>
+    <a href="/industries/construction"><b>Construction</b><small>Contractors and suppliers</small></a>
+  </div>
+</div>"""
+
+    out = [services.format(services_cur=services_cur, chevron=chevron),
+           industries.format(industries_cur=industries_cur, chevron=chevron)]
     for href, label in NAV:
+        if href in ("/", "/services", "/industries"):
+            continue
         cur = " aria-current=\"page\"" if (path == href or (href != "/" and path.startswith(href + "/"))) else ""
         out.append(f'<a href="{href}"{cur}>{label}</a>')
+    out.append('<a class="cta sm nav-cta" href="/contact">Book a consultation</a>')
     return "".join(out)
 
 
@@ -107,6 +134,8 @@ def head(title, desc, path, schemas=(), og_type="website", noindex=False, publis
 {robots}
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#fbfaf7">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

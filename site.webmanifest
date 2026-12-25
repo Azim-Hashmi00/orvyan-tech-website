@@ -1,0 +1,22 @@
+{
+  "name": "Orvyan Tech",
+  "short_name": "Orvyan",
+  "description": "AI voice agents, AI receptionists, WhatsApp agents and workflow automation.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbfaf7",
+  "theme_color": "#fbfaf7",
+  "icons": [
+    {
+      "src": "/assets/img/logo-mark.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

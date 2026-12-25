@@ -22,8 +22,21 @@ function clean(messages) {
     }));
 }
 
+const TIMEOUT_MS = 8000;
+
+// fetch that gives up after TIMEOUT_MS so a slow provider never freezes the live demo
+async function timedFetch(url, opts) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+  try {
+    return await fetch(url, Object.assign({}, opts, { signal: ctl.signal }));
+  } finally {
+    clearTimeout(t);
+  }
+}
+
 async function askOpenAI(key, system, messages) {
-  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+  const r = await timedFetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: { "content-type": "application/json", authorization: "Bearer " + key },
     body: JSON.stringify({
@@ -39,11 +52,11 @@ async function askOpenAI(key, system, messages) {
 }
 
 async function askAnthropic(key, system, messages) {
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
+  const r = await timedFetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
-      model: process.env.ANTHROPIC_MODEL || "claude-3-5-haiku-20241022",
+      model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
       max_tokens: 120,
       system,
       messages,
@@ -54,34 +67,44 @@ async function askAnthropic(key, system, messages) {
   return ((j.content && j.content[0] && j.content[0].text) || "").trim();
 }
 
-const CORS = {
-  "access-control-allow-origin": "*",
-  "access-control-allow-headers": "content-type",
-  "access-control-allow-methods": "POST, OPTIONS",
-  "content-type": "application/json",
-};
+const ALLOWED_ORIGINS = [
+  "https://www.orvyantech.com",
+  "https://orvyantech.com",
+  "https://orvyan-tech.netlify.app",
+];
 
-function out(code, obj) {
-  return { statusCode: code, headers: CORS, body: JSON.stringify(obj) };
+function corsFor(event) {
+  const origin = (event.headers && (event.headers.origin || event.headers.Origin)) || "";
+  const ok = ALLOWED_ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+--orvyan-tech\.netlify\.app$/.test(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin);
+  return {
+    "access-control-allow-origin": ok ? origin : ALLOWED_ORIGINS[0],
+    "access-control-allow-headers": "content-type",
+    "access-control-allow-methods": "POST, OPTIONS",
+    "vary": "Origin",
+    "cache-control": "no-store",
+    "content-type": "application/json",
+  };
+}
+
+function out(event, code, obj) {
+  return { statusCode: code, headers: corsFor(event), body: JSON.stringify(obj) };
 }
 
 exports.handler = async (event) => {
-  if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers: CORS, body: "" };
-  if (event.httpMethod === "OPTIONS") {
-    return { statusCode: 204, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type" } };
-  }
-  if (event.httpMethod !== "POST") return out(405, { error: "method" });
+  if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers: corsFor(event), body: "" };
+  if (event.httpMethod !== "POST") return out(event, 405, { error: "method" });
+  if (event.body && event.body.length > 20000) return out(event, 413, { error: "too large" });
 
   let body;
   try {
     body = JSON.parse(event.body || "{}");
   } catch {
-    return { statusCode: 400, body: JSON.stringify({ error: "bad json" }) };
+    return out(event, 400, { error: "bad json" });
   }
 
-  const scenario = String(body.scenario || "home");
+  const scenario = Object.prototype.hasOwnProperty.call(PROMPTS, body.scenario) ? body.scenario : "home";
   const messages = clean(body.messages);
-  if (!messages.length) return { statusCode: 400, body: JSON.stringify({ error: "no messages" }) };
+  if (!messages.length) return out(event, 400, { error: "no messages" });
 
   const system = (PROMPTS[scenario] || PROMPTS.home) + RULES;
   const openai = process.env.OPENAI_PROJECT_KEY || process.env.OPENAI_API_KEY;
@@ -90,7 +113,7 @@ exports.handler = async (event) => {
   if (openai) {
     try {
       const reply = await askOpenAI(openai, system, messages);
-      if (reply) return out(200, { reply, provider: "openai" });
+      if (reply) return out(event, 200, { reply, provider: "openai" });
     } catch (e) {
       console.error("openai failed", String(e).slice(0, 200));
     }
@@ -99,11 +122,11 @@ exports.handler = async (event) => {
   if (anthropic) {
     try {
       const reply = await askAnthropic(anthropic, system, messages);
-      if (reply) return out(200, { reply, provider: "anthropic" });
+      if (reply) return out(event, 200, { reply, provider: "anthropic" });
     } catch (e) {
       console.error("anthropic failed", String(e).slice(0, 200));
     }
   }
 
-  return out(503, { error: "not configured" });
+  return out(event, 503, { error: "not configured" });
 };

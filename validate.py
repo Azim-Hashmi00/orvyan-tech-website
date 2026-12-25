@@ -2,7 +2,9 @@
 import re, json, pathlib, html, sys
 from collections import Counter
 
-OUT = pathlib.Path(__file__).parent / "out"
+ROOT = pathlib.Path(__file__).resolve().parent
+# The deployed site lives in the repo root. If an old generator build exists in out/, check that instead.
+OUT = ROOT / "out" if (ROOT / "out" / "index.html").exists() else ROOT
 SITE = "https://www.orvyantech.com"
 
 
@@ -50,8 +52,17 @@ def run():
             if href.startswith("/assets/") or href.lstrip("/") in static: continue
             if href not in routes and href.rstrip("/") not in routes:
                 errs.append(f"{page}: broken link {href}")
-        for src in re.findall(r'(?:src|href)="(/assets/[^"]+)"', t):
+        for src in re.findall(r'(?:src|href)="(/assets/[^"?]+)(?:\?[^"]*)?"', t):
             if src.lstrip("/") not in static: errs.append(f"{page}: missing asset {src}")
+        # duplicate ids break anchors, labels and screen readers
+        ids = re.findall(r'\sid="([^"]+)"', t)
+        for k, v in Counter(ids).items():
+            if v > 1: errs.append(f"{page}: duplicate id '{k}'")
+        # inline grid overrides beat the mobile CSS and cause sideways scrolling
+        if re.search(r'style="[^"]*grid-template-columns', t): errs.append(f"{page}: inline grid-template-columns (use a CSS class)")
+        # links that open a new tab must not hand the new page control of this one
+        for tag in re.findall(r'<a [^>]*target="_blank"[^>]*>', t):
+            if "noopener" not in tag: errs.append(f"{page}: target=_blank without rel=noopener")
         # leftover template braces
         if re.search(r"\{icon\(|\{card\(|\{esc\(|\{SITE", t): errs.append(f"{page}: unrendered template code")
         # banned claims
@@ -90,3 +101,7 @@ def run():
     for e in errs: print("ERROR", e)
     print("\nRESULT:", "FAIL" if errs else "PASS", f"({len(errs)} errors, {len(warns)} warnings)")
     return 1 if errs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(run())

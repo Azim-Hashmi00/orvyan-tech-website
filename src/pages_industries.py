@@ -82,7 +82,7 @@ def build():
         ("What if my business is unusual?",
          "That is usually fine. Start with the calls you get most often and the ones you lose most often. If a call type needs a person every time, the agent routes it instead of trying to handle it."),
         ("Do you know my industry well enough?",
-         "We do not pretend to be the expert in your trade. You know the calls; we build the system that answers them. The first week is spent listening to real calls and correcting the script with you."),
+         "We start by learning the call types, edge cases and commercial rules that matter in your business. Then we test the agent against real scenarios and tune it until it gives a useful, predictable result."),
     ]
     body += faq_block(faqs)
     title = "Industries: AI voice agents for any business"

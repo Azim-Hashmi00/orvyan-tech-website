@@ -5,13 +5,29 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Only one deploy at a time; a newer push replaces a waiting one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   deploy:
     # only run on the owner's own repo, so the live-site repo does not fail on a missing secret
     if: github.repository == 'summayaperveen/orvyan-tech-website'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the site before publishing (titles, links, assets, schema)
+        run: python3 validate.py
 
       - uses: actions/setup-node@v4
         with:
