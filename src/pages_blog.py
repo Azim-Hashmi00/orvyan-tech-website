@@ -10,8 +10,8 @@ POSTS = [
          cat="Voice agents", read="6 min read", published="2026-11-21",
          next=("AI automation for small business", "/blog/ai-automation-for-small-business")),
     dict(slug="ai-automation-for-small-business", match="AIAutomationforSmallBusiness",
-         title="AI Automation for Small Business: Where to Start",
-         desc="AI automation for small business explained: examples, limits and how to pick a first workflow without wasting money.",
+         title="AI Automation for Small Business: Choose the Right Workflow",
+         desc="AI automation for small business explained: examples, limits and how to identify a high-value workflow with a clear return.",
          cat="Automation", read="6 min read", published="2026-11-21",
          next=("What is an AI voice agent?", "/blog/what-is-an-ai-voice-agent")),
 ]
@@ -185,16 +185,16 @@ def blog_hub(titles):
     for p in POSTS:
         cards += f'<a class="card reveal" href="/blog/{p["slug"]}"><span class="chip" style="margin-bottom:14px">{esc(p["cat"])}</span><h2 style="font-size:1.2rem">{esc(titles[p["slug"]])}</h2><p>{esc(p["desc"])}</p><span class="meta" style="margin-top:12px">{p["read"]} &middot; {p["published"]}</span><span class="more">Read the guide {icon("arrow")}</span></a>'
     hd += f'''<section class="tight"><div class="wrap"><div class="grid g2">{cards}</div>
-<div class="sec-head reveal" style="margin-top:56px"><span class="kicker">Where to start</span><h2>Two guides, in a sensible order</h2>
-<p>If you are new to this, read <a href="/blog/what-is-an-ai-voice-agent">what an AI voice agent is</a> first, so the words make sense. Then read <a href="/blog/ai-automation-for-small-business">AI automation for small business</a> to decide where to begin. Both cite their sources, label every example that is invented, and say plainly where the technology falls short.</p>
+<div class="sec-head reveal" style="margin-top:56px"><span class="kicker">A practical place to begin</span><h2>Two guides, in a sensible order</h2>
+<p>Read <a href="/blog/what-is-an-ai-voice-agent">what an AI voice agent is</a> to understand how calls can be handled, then read <a href="/blog/ai-automation-for-small-business">AI automation for small business</a> to identify the process with the clearest return. Both cite their sources, label every illustrative example, and explain where the technology has limits.</p>
 <p>You will not find invented statistics or made-up customer stories here. Where a number comes from a source, we cite it. Where an example is invented, we say so.</p>
 <p>We also keep a short comparison of an <a href="/compare/ai-receptionist-vs-answering-service">AI receptionist, an answering service and an IVR menu</a>, and pages on <a href="/use-cases/missed-calls">missed calls</a> and <a href="/use-cases/appointment-booking">appointment booking</a>.</p></div>
 <div class="sec-head reveal" style="margin-top:44px"><h2>How these guides are written</h2>
 <p>Three rules apply to everything published here. Every claim that rests on outside research links to the source at the bottom of the page, so you can check it yourself. Every example that is invented is labelled as an example, not passed off as a customer result. Every guide includes a section on where the technology falls short, because a page that only lists benefits is not worth reading before you spend money.</p>
 <p>Guides are reviewed when the underlying products change, and the date at the top of each one is the date of the last review. If you spot something out of date, write to us and we will correct it.</p>
 <p>What is coming next: a guide to what an AI receptionist costs, a breakdown of how many calls a dental office misses in a normal week, and a plain explanation of why a voice agent feels slow or fast on the phone.</p></div>
-<div class="sec-head reveal" style="margin-top:44px"><h2>Questions readers ask before starting</h2></div>
-<div class="faq"><details><summary>Do I need to read both guides before contacting you?</summary><div class="a"><p>No. The voice agent guide is the one to read if calls are your problem. The automation guide is the one to read if the problem is paperwork, follow-up or handoffs between tools. One is enough to have a useful first conversation.</p></div></details><details><summary>Are the examples real customers?</summary><div class="a"><p>Not yet. The examples in these guides are illustrative and labelled that way. When we publish real client work it will be labelled as a real engagement, with the client's permission, and the demo agents on this site are clearly marked as demos rather than client results.</p></div></details><details><summary>Can I use these guides in my own research?</summary><div class="a"><p>Yes, with a link back to the page you used. The sources we cite are public and worth reading in full, especially the McKinsey piece on where voice agents struggle.</p></div></details></div></div></section>''' + cta_band("Have a question we have not covered?", "Ask us. If it is useful to other business owners, we will write it up.")
+<div class="sec-head reveal" style="margin-top:44px"><h2>Questions to decide the right build</h2></div>
+<div class="faq"><details><summary>Do I need to read both guides before contacting you?</summary><div class="a"><p>No. The voice agent guide covers call handling and handover. The automation guide covers workflows, tools and follow-up. One is enough to have a focused first conversation.</p></div></details><details><summary>Are the examples real customers?</summary><div class="a"><p>They are clearly labelled demonstrations, not client results or testimonials. We share real client work only with permission and verified outcomes.</p></div></details><details><summary>Can I use these guides in my own research?</summary><div class="a"><p>Yes, with a link back to the page you used. The sources we cite are public and worth reading in full.</p></div></details></div></div></section>''' + cta_band("Have a question we have not covered?", "Ask us. If it is useful to other business owners, we will write it up.")
     write("/blog", hd + foot(), "0.7")
 
 

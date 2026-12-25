@@ -1,2 +1,46 @@
-/pricing /contact 301
-/pricing/ /contact 301
+# Source files are not part of the website. Hide them from the public.
+/src/*                 /404.html  404!
+/build.py              /404.html  404!
+/validate.py           /404.html  404!
+/netlify.toml          /404.html  404!
+/netlify/*             /404.html  404!
+/.github/*             /404.html  404!
+/README.md             /404.html  404!
+
+# Old .html addresses -> one clean address (301)
+/about.html                             /about                             301!
+/blog.html                              /blog                              301!
+/blog/ai-automation-for-small-business.html /blog/ai-automation-for-small-business 301!
+/blog/what-is-an-ai-voice-agent.html    /blog/what-is-an-ai-voice-agent    301!
+/compare/ai-receptionist-vs-answering-service.html /compare/ai-receptionist-vs-answering-service 301!
+/contact.html                           /contact                           301!
+/demo.html                              /demo                              301!
+/faq.html                               /faq                               301!
+/free-pilot.html                        /free-pilot                        301!
+/how-it-works.html                      /how-it-works                      301!
+/index.html                             /                                  301!
+/industries.html                        /industries                        301!
+/industries/construction.html           /industries/construction           301!
+/industries/healthcare.html             /industries/healthcare             301!
+/industries/professional-services.html  /industries/professional-services  301!
+/industries/real-estate.html            /industries/real-estate            301!
+/industries/saas-technology.html        /industries/saas-technology        301!
+/portfolio.html                         /portfolio                         301!
+/pricing.html                           /pricing                           301!
+/privacy-policy.html                    /privacy-policy                    301!
+/services.html                          /services                          301!
+/services/ai-receptionist.html          /services/ai-receptionist          301!
+/services/ai-voice-agents.html          /services/ai-voice-agents          301!
+/services/whatsapp-ai-agents.html       /services/whatsapp-ai-agents       301!
+/services/workflow-automation.html      /services/workflow-automation      301!
+/terms-of-service.html                  /terms-of-service                  301!
+/use-cases.html                         /use-cases                         301!
+/use-cases/after-hours-calls.html       /use-cases/after-hours-calls       301!
+/use-cases/appointment-booking.html     /use-cases/appointment-booking     301!
+/use-cases/booking-and-reminders.html   /use-cases/booking-and-reminders   301!
+/use-cases/lead-response.html           /use-cases/lead-response           301!
+/use-cases/maintenance-triage.html      /use-cases/maintenance-triage      301!
+/use-cases/missed-calls.html            /use-cases/missed-calls            301!
+
+# One canonical host
+https://orvyantech.com/*  https://www.orvyantech.com/:splat  301!

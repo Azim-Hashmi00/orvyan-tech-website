@@ -82,7 +82,7 @@ def how():
 {card("Access to your tools", "A calendar, CRM or phone number to connect to, shared safely.", ico="link", tone="a", delay=1)}
 {card("A named person", "Someone who can answer questions during the build and approve the result.", ico="users", tone="i", delay=2)}
 </div></div></section>
-{cta_band("Ready to map your first workflow?", "A short call is enough for us to tell you what can be automated and what it would cost.")}
+{cta_band("Ready to map the highest-value workflow?", "A short call is enough to identify the opportunity, define the outcome and establish the investment.")}
 """
     write("/how-it-works", h + foot(), "0.8")
 
@@ -96,7 +96,7 @@ FAQ_ALL = [
     ("Do you work with my existing tools?", "Yes. We connect to your calendar, CRM, WhatsApp number or other software wherever an integration or API exists, and we tell you up front when one does not."),
     ("Is my data safe?", "We use encrypted connections, store credentials securely and limit what the agent can access. Privacy rules differ by country, so check requirements with your own advisor."),
     ("How much does it cost?", "Every project is quoted in writing after a free consultation. See <a href=\"/pricing\">pricing</a> for what moves the price."),
-    ("Do you publish client case studies?", "Not yet. Our demos use invented businesses and are labelled as demos. When a client gives permission, we will publish real results with their name."),
+    ("Do you publish client case studies?", "We share client results only with written permission and verified outcomes. The examples on this site are clearly identified as demo builds, so you can evaluate the approach without mistaking an example for a client result."),
     ("Where are you based?", "We are based in India and work remote-first, serving clients worldwide. You can reach us by WhatsApp or email, and we reply within 24 hours."),
     ("Can I try an agent before I commit?", "Yes. The live demo on our <a href=\"/\">home page</a> lets you talk to a working voice agent right now, with no signup."),
 ]
