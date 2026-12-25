@@ -100,5 +100,5 @@ HOME_FAQ = [
     ("How long does a project take?", "Simple workflows go live in a few days. Voice and WhatsApp agents usually take two to four weeks, with a progress update every week."),
     ("Do I need to change my existing tools?", "No. We connect to what you already use, such as your calendar, CRM, WhatsApp number or practice and property software, wherever an integration or API exists."),
     ("What happens when the agent cannot help?", "It hands the call or chat to a person and passes along who the caller is, why they called and what has already been said, so nobody has to repeat themselves."),
-    ("How much does it cost?", "Every project is quoted after a free consultation because price depends on workflows, tools, channel and volume. You get a written scope and price before any work starts. See <a href=\"/pricing\">how pricing works</a>."),
+    ("How much does it cost?", "Every project is quoted after a free consultation because price depends on workflows, tools, channel and volume. You get a written scope and price before any work starts. See <a href=\"/pricing\">our plans</a>."),
 ]

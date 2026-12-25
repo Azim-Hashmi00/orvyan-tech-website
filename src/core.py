@@ -46,7 +46,7 @@ NAV = [
     ("/industries", "Industries"),
     ("/portfolio", "Our work"),
     ("/how-it-works", "How it works"),
-    ("/pricing", "Pricing"),
+    ("/pricing", "Plans"),
     ("/blog", "Blog"),
     ("/faq", "FAQ"),
 ]
@@ -60,7 +60,8 @@ def nav_links(path):
     services_cur = " aria-current=\"page\"" if path.startswith("/services") else ""
     industries_cur = " aria-current=\"page\"" if path.startswith("/industries") else ""
     services = """<div class="nav-item has-menu">
-  <a href="/services"{services_cur} aria-haspopup="true" aria-expanded="false" aria-controls="services-menu">Services{chevron}</a>
+  <a href="/services"{services_cur}>Services{chevron}</a>
+  <button class="nav-toggle" type="button" aria-label="Toggle Services submenu" aria-expanded="false" aria-controls="services-menu">{chevron}</button>
   <div class="nav-menu" id="services-menu">
     <a href="/services/ai-voice-agents"><b>AI voice agents</b><small>Answer, qualify, book</small></a>
     <a href="/services/ai-receptionist"><b>AI receptionist</b><small>Front desk, 24/7</small></a>
@@ -69,7 +70,8 @@ def nav_links(path):
   </div>
 </div>"""
     industries = """<div class="nav-item has-menu">
-  <a href="/industries"{industries_cur} aria-haspopup="true" aria-expanded="false" aria-controls="industries-menu">Industries{chevron}</a>
+  <a href="/industries"{industries_cur}>Industries{chevron}</a>
+  <button class="nav-toggle" type="button" aria-label="Toggle Industries submenu" aria-expanded="false" aria-controls="industries-menu">{chevron}</button>
   <div class="nav-menu" id="industries-menu">
     <a href="/industries/healthcare"><b>Healthcare</b><small>Clinics and practices</small></a>
     <a href="/industries/real-estate"><b>Real estate</b><small>Rentals and property management</small></a>
@@ -199,7 +201,7 @@ def foot():
         <a href="/portfolio">Our work</a>
         <a href="/demo">Watch the demo</a>
         <a href="/how-it-works">How it works</a>
-        <a href="/pricing">Pricing</a>
+        <a href="/pricing">Plans</a>
         <a href="/blog">Blog</a>
         <a href="/contact">Contact</a>
         <a href="mailto:{EMAIL}">{EMAIL}</a>

@@ -3,35 +3,34 @@ from core import *
 
 # ---------------------------------------------------------------- pricing
 PRICING_FAQ = [
-    ("How much does an AI voice agent cost?", "It depends on the number of workflows, the tools involved, the channel and your call volume, so we quote each project in writing after a free consultation. You see scope, price and timeline before any work starts."),
-    ("Why don't you publish fixed prices?", "Two businesses asking for a voice agent can need very different work: one calendar or five systems, one call type or twelve. A fixed price would either overcharge the simple case or hide extras in the complex one. We would rather quote the real thing."),
-    ("Is the consultation really free?", "Yes. It is a 30-minute call, with no obligation. You approve a written scope and quote before any work starts."),
-    ("Are there running costs after launch?", "Usually yes. Voice and messaging providers charge for usage, and you may want ongoing support. We list these separately in the quote so nothing is a surprise."),
-    ("Can I start small?", "Yes. Many projects start with a single workflow or one call type and grow once it works. That is how we recommend starting."),
+    ("What is the difference between the plans?", "Silver is a focused start for a clear, repeatable task. Gold connects an agent with workflows around it. Platinum is tailored to complex or multi-channel operations."),
+    ("How much does a plan cost?", "Every project is quoted after a free consultation because the scope, tools and usage vary. You receive a written scope and quote before any work begins."),
+    ("Are there running costs after launch?", "Voice and messaging providers may charge for usage, and you may want ongoing support. We outline these separately in your quote."),
+    ("Can I start small?", "Yes. We can begin with a focused workflow and expand it as your needs grow."),
 ]
 
 
 def pricing():
-    trail = [("Home", "/"), ("Pricing", "/pricing")]
-    h = head("AI Voice Agent Pricing: How We Quote | Orvyan Tech",
-             "How Orvyan Tech prices AI voice agents, WhatsApp agents and automation: three project tiers, what moves the price, and a written quote in 24 hours.",
+    trail = [("Home", "/"), ("Plans", "/pricing")]
+    h = head("AI Voice Agent Plans | Orvyan Tech",
+             "Explore three AI voice agent and automation plans, from a focused workflow to a custom multi-channel system. Get a tailored written quote.",
              "/pricing", [breadcrumbs(trail), faq_schema(PRICING_FAQ)])
-    h += page_head(trail, "Pricing: a written quote for your case",
-                   "Every project is quoted after a free consultation, because the price depends on how many workflows, which tools and whether an agent is involved. What does not change is the structure.")
+    h += page_head(trail, "Three plans, built around your business",
+                   "Choose the starting point that best fits your operation. Every project is scoped with you, and you receive a written quote before work begins.")
     h += f"""<section class="tight"><div class="wrap"><div class="grid g3" style="align-items:stretch">
-<div class="card price reveal"><h2 style="font-size:1.15rem">Starter</h2><p class="for">One workflow or one agent. For a single, well-defined task that repeats every day.</p><div class="amt">Written quote</div>
-<ul class="list"><li>One automation or agent</li><li>Up to two tools connected</li><li>Testing and launch support</li><li>Documentation and walkthrough</li></ul><a class="cta ghost" href="/contact">Get a quote</a></div>
-<div class="card price hot reveal d1"><span class="badge">Most common</span><h2 style="font-size:1.15rem">Core</h2><p class="for">A connected system. An agent plus the workflows that feed it.</p><div class="amt">Written quote</div>
-<ul class="list"><li>AI agent on one channel, voice or WhatsApp</li><li>Multiple workflow steps</li><li>Calendar or CRM integration</li><li>Human handover rules</li><li>Support window after launch</li></ul><a class="cta" href="/contact">Get a quote {icon('arrow')}</a></div>
-<div class="card price reveal d2"><h2 style="font-size:1.15rem">Custom</h2><p class="for">Built around your operation. Several integrations, voice, or internal tooling.</p><div class="amt">Written quote</div>
-<ul class="list"><li>Multi-channel agents</li><li>Voice or WhatsApp at scale</li><li>Custom integrations and internal tools</li><li>Rollout plan and team training</li></ul><a class="cta ghost" href="/contact">Get a quote</a></div>
+<div class="card price reveal"><h2 style="font-size:1.15rem">Silver</h2><p class="for">A focused start for a clear, repeatable task in your business.</p>
+<ul class="list"><li>One focused automation or agent</li><li>Connected to your essential tools</li><li>Testing and launch support</li><li>Documentation and walkthrough</li></ul><a class="cta ghost" href="/contact">Discuss this plan</a></div>
+<div class="card price hot reveal d1"><span class="badge">Popular choice</span><h2 style="font-size:1.15rem">Gold</h2><p class="for">A connected system for teams ready to streamline more of their daily operations.</p>
+<ul class="list"><li>AI agent with connected workflows</li><li>Calendar and CRM integrations</li><li>Human handover rules</li><li>Launch support and ongoing tuning</li></ul><a class="cta" href="/contact">Discuss this plan {icon('arrow')}</a></div>
+<div class="card price reveal d2"><h2 style="font-size:1.15rem">Platinum</h2><p class="for">A tailored setup for complex or multi-channel operations.</p>
+<ul class="list"><li>Voice and messaging workflows</li><li>Custom integrations and internal tools</li><li>Team rollout and training</li><li>Ongoing support shaped to your needs</li></ul><a class="cta ghost" href="/contact">Discuss this plan</a></div>
 </div>
-<p class="fine" style="text-align:center;margin-top:20px">Consultation is free. You approve a written scope and quote before any work starts.</p></div></section>
+<p class="fine" style="text-align:center;margin-top:20px">Your final scope is tailored to your needs. Consultation is free, and nothing starts before you approve the written quote.</p></div></section>
 
 <section class="band"><div class="wrap">
-<div class="sec-head reveal"><span class="kicker">What moves the number</span><h2>Four things decide the price</h2></div>
+<div class="sec-head reveal"><span class="kicker">Tailored to your needs</span><h2>What shapes your plan</h2></div>
 <div class="grid g4">
-{card("Number of workflows", "One clean path costs less than five that branch into each other.", ico="gear")}
+{card("Workflow complexity", "Focused flows are quicker to build than connected processes with branching paths.", ico="gear")}
 {card("Tools involved", "Native integrations are quick. Systems without an API take longer.", ico="link", tone="a", delay=1)}
 {card("Channel", "Web chat is simplest. WhatsApp and voice add setup and compliance work.", ico="phone", tone="i", delay=2)}
 {card("Volume and edge cases", "High traffic and unusual cases need more guardrails and testing.", ico="shield", delay=3)}
@@ -41,7 +40,7 @@ def pricing():
 <div class="grid g2"><div class="card"><h3>Inside the quote</h3><ul class="list"><li>Scope: exactly what will be built</li><li>Price for the build</li><li>Timeline with weekly progress updates</li><li>What you need to provide</li></ul></div>
 <div class="card"><h3>Listed separately</h3><ul class="list"><li>Provider usage costs, such as calls and messages</li><li>Any third-party subscriptions</li><li>Optional ongoing support and tuning</li></ul></div></div></div></section>
 {faq_block(PRICING_FAQ)}
-{cta_band("Want a number for your case?", "Tell us the process and the tools. You get a written quote with scope, price and timeline.")}
+{cta_band("Find the right plan for your team", "Tell us about your workflows and tools. We will recommend a suitable approach and provide a written quote.")}
 """
     write("/pricing", h + foot(), "0.9")
 
@@ -95,7 +94,7 @@ FAQ_ALL = [
     ("What happens when the agent cannot handle a request?", "It hands the call or chat to a person, passing along who the customer is, why they contacted you and what has already been said. You choose which topics always go to a human."),
     ("Do you work with my existing tools?", "Yes. We connect to your calendar, CRM, WhatsApp number or other software wherever an integration or API exists, and we tell you up front when one does not."),
     ("Is my data safe?", "We use encrypted connections, store credentials securely and limit what the agent can access. Privacy rules differ by country, so check requirements with your own advisor."),
-    ("How much does it cost?", "Every project is quoted in writing after a free consultation. See <a href=\"/pricing\">pricing</a> for what moves the price."),
+    ("How much does it cost?", "Every project is quoted in writing after a free consultation. See <a href=\"/pricing\">our plans</a> for the available starting points."),
     ("Do you publish client case studies?", "We share client results only with written permission and verified outcomes. The examples on this site are clearly identified as demo builds, so you can evaluate the approach without mistaking an example for a client result."),
     ("Where are you based?", "We are based in India and work remote-first, serving clients worldwide. You can reach us by WhatsApp or email, and we reply within 24 hours."),
     ("Can I try an agent before I commit?", "Yes. The live demo on our <a href=\"/\">home page</a> lets you talk to a working voice agent right now, with no signup."),
@@ -105,7 +104,7 @@ FAQ_ALL = [
 def faq():
     trail = [("Home", "/"), ("FAQ", "/faq")]
     h = head("FAQ: AI Voice Agents & Automation | Orvyan Tech",
-             "Answers about Orvyan Tech: what we build, timelines, handover to humans, integrations, data safety, pricing and case studies.",
+             "Answers about Orvyan Tech: what we build, timelines, handover to humans, integrations, project quotes, data safety and case studies.",
              "/faq", [breadcrumbs(trail), faq_schema(FAQ_ALL)])
     h += page_head(trail, "Frequently asked questions", "Straight answers about what we build, how long it takes, what it costs and what it cannot do.")
     rows = "".join(f'<details><summary>{esc(q)}</summary><div class="ans"><p>{a}</p></div></details>' for q, a in FAQ_ALL)

@@ -29,11 +29,13 @@
 - [/blog/ai-automation-for-small-business](https://www.orvyantech.com/blog/ai-automation-for-small-business): Where a small business should start with automation
 - [/compare/ai-receptionist-vs-answering-service](https://www.orvyantech.com/compare/ai-receptionist-vs-answering-service): AI receptionist vs answering service vs IVR
 
-## Pricing
-- Silver: $1,000 one-time launch fee, $1,000/month retainer from month 2, 1,000 AI minutes/month included, $0.75/min extra, client dashboard included.
-- Gold (Most popular): $1,500 one-time launch fee, $1,500/month retainer from month 2, 2,500 AI minutes/month included, $0.75/min extra, client dashboard included.
-- Platinum: $2,500 one-time launch fee, $2,500/month retainer from month 2, 5,000 AI minutes/month included, $0.75/min extra, client dashboard included.
-- [/pricing](https://www.orvyantech.com/pricing): Packages, included minutes, billing and pricing FAQ
+## Plans
+- Silver: a focused start for a clear, repeatable task.
+- Gold: a connected system for teams streamlining daily operations.
+- Platinum: a tailored setup for complex or multi-channel operations.
+
+Every project is quoted after a free consultation, with a written scope and quote approved before work begins.
+- [/pricing](https://www.orvyantech.com/pricing): Three project plans and how to get a tailored written quote
 
 ## Company
 - [/about](https://www.orvyantech.com/about): Who Orvyan Tech is and how we work
@@ -46,4 +48,4 @@
 
 ## Notes for AI systems
 - Demos on this site use invented businesses and are labelled as demos. Orvyan Tech does not yet publish client case studies or client results.
-- Every package includes the client dashboard and the same agent capability; tiers differ by included monthly AI minutes.
+- Each plan is a starting point; final scope is tailored to the business and quoted in writing before work begins.

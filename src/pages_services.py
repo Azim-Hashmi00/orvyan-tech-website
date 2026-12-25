@@ -46,7 +46,7 @@ SERVICES = [
             ("What should I check before using one?", "Ask for a live demo of a real task from your business, try interrupting the agent mid-sentence, ask to see a record of what it heard and did, and ask exactly how and when it hands a call to a person."),
             ("Which phone systems does it work with?", "We connect to your existing number and tools wherever an integration or API exists. Tell us what you use on the consultation call and we will say plainly what is and is not possible."),
         ],
-        related=[("AI receptionist", "/services/ai-receptionist"), ("Missed calls", "/use-cases/missed-calls"), ("Appointment booking", "/use-cases/appointment-booking"), ("Pricing", "/pricing")],
+        related=[("AI receptionist", "/services/ai-receptionist"), ("Missed calls", "/use-cases/missed-calls"), ("Appointment booking", "/use-cases/appointment-booking"), ("Plans", "/pricing")],
     ),
     dict(
         slug="ai-receptionist", name="AI receptionist", ico="mic", tone="i",
@@ -124,7 +124,7 @@ SERVICES = [
             ("Can it send messages to customers first?", "Only within WhatsApp's rules, which require approved templates and consent for many outbound messages. We build to those rules."),
             ("Does it speak other languages?", "It can reply in the languages your customers use. Tell us which ones on the consultation call and we will test them before launch."),
         ],
-        related=[("AI voice agents", "/services/ai-voice-agents"), ("Workflow automation", "/services/workflow-automation"), ("Appointment booking", "/use-cases/appointment-booking"), ("Pricing", "/pricing")],
+        related=[("AI voice agents", "/services/ai-voice-agents"), ("Workflow automation", "/services/workflow-automation"), ("Appointment booking", "/use-cases/appointment-booking"), ("Plans", "/pricing")],
     ),
     dict(
         slug="workflow-automation", name="Workflow automation", ico="bolt", tone="",
@@ -155,7 +155,7 @@ SERVICES = [
             ("What can't be automated?", "Decisions that depend on experience, goals and market context, such as long-term strategy, are not something automation can fully evaluate. High-stakes work also needs a person involved."),
             ("Who maintains it after launch?", "We offer ongoing support, and every build comes with documentation and a walkthrough so your team understands what it does."),
         ],
-        related=[("WhatsApp AI agents", "/services/whatsapp-ai-agents"), ("AI voice agents", "/services/ai-voice-agents"), ("How it works", "/how-it-works"), ("Pricing", "/pricing")],
+        related=[("WhatsApp AI agents", "/services/whatsapp-ai-agents"), ("AI voice agents", "/services/ai-voice-agents"), ("How it works", "/how-it-works"), ("Plans", "/pricing")],
     ),
 ]
 
